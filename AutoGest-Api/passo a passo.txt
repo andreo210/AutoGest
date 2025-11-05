@@ -1,0 +1,76 @@
+#########################  Projeto com Fast_api ###########################################
+
+1º eu crio o ambiente 
+py -3 -m venv .venv
+.venv\Scripts\activate
+
+2º eu instalo a biblioteca ORM
+pip install sqlalchemy pymysql alembic
+
+3º passo criar as entidades
+
+4º passo instalar o Alembic, para criar e gerenciar as tabelas
+pip install alembic
+pip install cryptography
+pip install fastapi uvicorn
+
+
+5º passo inicializar Alembic, isso cria a pasta migrations e o arquivo alembic.ini
+alembic init migrations
+
+6º configurar a conexão com banco no alembic.ini
+sqlalchemy.url = mysql+pymysql://root:senha@localhost/gestor_auto
+
+7º configurar env.py deixe do jeito que esta nesse projeto, por que esta usando a classe database.py
+
+
+8º caso não tenha criado as tabelas rode o comando, ele criarar as tabelas e o banco
+alembic revision --autogenerate -m "Criação das tabelas iniciais"
+alembic upgrade head
+
+- caso ja tenha criado as tabelas manualmente, rode os comando abaixo, assim ela não alterarar as tabelas
+alembic revision --autogenerate -m " inicial"
+
+coloque os métodos da migration assim: por que todas as tabelas etem que esta no metadado do alembic
+def upgrade():
+    pass
+    # ### end Alembic commands ###
+
+
+def downgrade():
+    pass
+    # ### end Alembic commands ###
+
+alembic stamp head
+
+9º Criar os schemas Pydantic, ele é como os dto
+Por que criar schemas para todas as entidades
+Validação de entrada: Garante que os dados enviados pelo cliente estão corretos (tipos, campos obrigatórios, formatos).
+Serialização de saída: Converte os objetos SQLAlchemy em JSON para retornar na API.
+Documentação automática: FastAPI usa os schemas para gerar Swagger (/docs) automaticamente.
+Segurança: Evita expor campos sensíveis (ex.: senha do usuário) se você não incluir no schema
+
+
+10º criar as repository
+
+11º criar as classes service
+
+12º crias as rotas
+
+13
+
+
+start na aplicação
+uvicorn main:app --reload
+
+acessar
+http://127.0.0.1:8000/docs
+
+quando publicar
+pip freeze > requirements.txt para gerar o arquivo
+
+
+
+
+
+
